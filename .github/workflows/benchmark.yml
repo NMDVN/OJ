@@ -1,14 +1,36 @@
+
 name: CPU Benchmark
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   benchmark:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python benchmark.py
+
+      - name: Show runner information
+        run: |
+          echo "=== CPU ==="
+          lscpu
+          echo "=== Memory ==="
+          free -h
+          echo "=== Python ==="
+          python --version
+
+      - name: Run benchmark
+        run: python benchmark.py
